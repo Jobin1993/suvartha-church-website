@@ -133,13 +133,19 @@
 <section class="gallery section" id="gallery">
  <div class="section-kicker" data-en="OUR COLLECTIONS" data-ml="ഞങ്ങളുടെ ശേഖരം">OUR COLLECTIONS</div><h2 data-en="Church life & fellowship" data-ml="സഭാജീവിതവും കൂട്ടായ്മയും">Church life & fellowship</h2>
  <div class="gallery-grid">
-  <img src="assets/welcome.jpg" alt="Group photo of the Suvartha church family in Kadampanad" loading="lazy" width="600" height="400">
-  <img src="assets/gallery-3.jpg" alt="The congregation standing in prayer during a worship service" loading="lazy" width="600" height="400">
-  <img src="assets/gallery-2.jpg" alt="Believers worshipping with raised hands during a church meeting" loading="lazy" width="600" height="400">
-  <img src="assets/gallery-1.jpg" alt="A pastor leading prayer from the front of the Suvartha church hall" loading="lazy" width="600" height="400">
-  <img src="assets/convention.jpg" alt="A pastor preaching during a convention meeting" loading="lazy" width="600" height="400">
-  <img src="assets/gallery-4.jpg" alt="The Suvartha church sanctuary with its pulpit and a Malayalam Psalm 105:1 banner" loading="lazy" width="600" height="400">
+  <button type="button" class="gallery-item"><img src="assets/welcome.jpg" alt="Group photo of the Suvartha church family in Kadampanad" loading="lazy" width="600" height="400"></button>
+  <button type="button" class="gallery-item"><img src="assets/gallery-3.jpg" alt="The congregation standing in prayer during a worship service" loading="lazy" width="600" height="400"></button>
+  <button type="button" class="gallery-item"><img src="assets/gallery-2.jpg" alt="Believers worshipping with raised hands during a church meeting" loading="lazy" width="600" height="400"></button>
+  <button type="button" class="gallery-item"><img src="assets/gallery-1.jpg" alt="A pastor leading prayer from the front of the Suvartha church hall" loading="lazy" width="600" height="400"></button>
+  <button type="button" class="gallery-item"><img src="assets/convention.jpg" alt="A pastor preaching during a convention meeting" loading="lazy" width="600" height="400"></button>
+  <button type="button" class="gallery-item"><img src="assets/gallery-4.jpg" alt="The Suvartha church sanctuary with its pulpit and a Malayalam Psalm 105:1 banner" loading="lazy" width="600" height="400"></button>
  </div>
+ <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <figure class="lightbox-figure"><img id="lightboxImg" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+  <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+  <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+ </dialog>
 </section>
 
 <section class="contact section tinted" id="contact">

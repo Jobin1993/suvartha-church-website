@@ -142,10 +142,36 @@ footer .footer-brand span { color: var(--gold); }
 .footer-inspiration p { margin: 0; font-size: 13px; color: #aebcba; }
 footer small { font-size: 10px; color: #82918e; }
 
+/* Gallery photo viewer */
+.gallery-item { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
+.gallery-item img { transition: transform .35s ease; }
+.gallery-item:hover img, .gallery-item:focus-visible img { transform: scale(1.04); }
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: #0b1a20eb; }
+html.lightbox-open { overflow: hidden; }
+.lightbox-figure { margin: 0; max-width: 92vw; text-align: center; }
+.lightbox-figure img { display: block; max-width: 92vw; max-height: 82vh; margin: 0 auto; object-fit: contain; box-shadow: 0 20px 60px #0008; }
+.lightbox-figure figcaption { margin-top: 12px; color: #e4e9e8; font-size: 14px; }
+.lightbox-btn { position: fixed; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #ffffff55; border-radius: 50%; background: #0b1a20aa; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s; }
+.lightbox-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+.lightbox-close { top: 18px; right: 18px; }
+.lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 650px) {
+  .lightbox-btn { width: 42px; height: 42px; font-size: 26px; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 20px; transform: none; }
+  .lightbox-prev { left: calc(50% - 54px); }
+  .lightbox-next { right: calc(50% - 54px); }
+  .lightbox-figure img { max-height: 72vh; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .info-card { transition: none; }
   .hero-slide { transition: opacity .01s; transform: none !important; }
+  .gallery-item img { transition: none; }
 }
 
 @media (max-width: 1100px) {

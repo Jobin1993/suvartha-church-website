@@ -126,3 +126,57 @@ form.addEventListener('submit', e => {
 
   window.location.href = `mailto:suvarthakadampanad@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
+
+const galleryItems = [...document.querySelectorAll('.gallery-item')];
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+let photoIndex = 0;
+
+function showPhoto(i) {
+  photoIndex = (i + galleryItems.length) % galleryItems.length;
+  const img = galleryItems[photoIndex].querySelector('img');
+  lightboxImg.src = img.getAttribute('src');
+  lightboxImg.alt = img.alt;
+  lightboxCaption.textContent = `${img.alt} (${photoIndex + 1} / ${galleryItems.length})`;
+}
+
+galleryItems.forEach((item, i) => {
+  item.setAttribute('aria-label', `Open photo: ${item.querySelector('img').alt}`);
+  item.addEventListener('click', () => {
+    showPhoto(i);
+    lightbox.showModal();
+    document.documentElement.classList.add('lightbox-open');
+  });
+});
+
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.close());
+document.getElementById('lightboxPrev').addEventListener('click', () => showPhoto(photoIndex - 1));
+document.getElementById('lightboxNext').addEventListener('click', () => showPhoto(photoIndex + 1));
+
+// Clicking the dark area around the photo closes the viewer.
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+  if (e.key === 'ArrowRight') showPhoto(photoIndex + 1);
+  // Some embedded browsers skip the dialog's built-in Escape handling, so close it explicitly.
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    lightbox.close();
+  }
+});
+lightbox.addEventListener('close', () => {
+  document.documentElement.classList.remove('lightbox-open');
+  galleryItems[photoIndex].focus();
+});
+
+let touchStartX = null;
+lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener('touchend', e => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+  touchStartX = null;
+});
