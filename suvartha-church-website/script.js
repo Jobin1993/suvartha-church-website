@@ -4,12 +4,12 @@ const switcher = document.getElementById('langSwitch');
 
 const meta = {
   en: {
-    title: 'The Full Gospel Church of Suvartha | Kadampanad',
-    description: 'The Full Gospel Church of Suvartha, Kadampanad, Kerala. Worship, prayer, fellowship and the Good News of Jesus Christ.'
+    title: 'The Full Gospel Church of Suvartha – Kadampanad',
+    description: 'Welcome to The Full Gospel Church of Suvartha, Kadampanad, Kerala. Explore our church history, worship services, leadership, Sunday School and prayer information.'
   },
   ml: {
-    title: 'സുവർത്തയുടെ പൂർണ്ണ സുവിശേഷ സഭ | കടമ്പനാട്',
-    description: 'സുവർത്തയുടെ പൂർണ്ണ സുവിശേഷ സഭ, കടമ്പനാട്, കേരളം. ആരാധന, പ്രാർത്ഥന, കൂട്ടായ്മ, യേശുക്രിസ്തുവിന്റെ സുവിശേഷം.'
+    title: 'സുവാർത്തയുടെ പൂർണ്ണ സുവിശേഷ സഭ | കടമ്പനാട്',
+    description: 'സുവാർത്തയുടെ പൂർണ്ണ സുവിശേഷ സഭ, കടമ്പനാട്, കേരളം. ആരാധന, പ്രാർത്ഥന, കൂട്ടായ്മ, യേശുക്രിസ്തുവിന്റെ സുവിശേഷം.'
   }
 };
 
@@ -62,6 +62,16 @@ const SLIDE_MS = 6000;
 let current = 0;
 let timer = null;
 
+// Later slides keep their photo in data-bg so they don't compete with the first photo on page load.
+function loadSlide(slide) {
+  if (slide.dataset.bg) {
+    slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+    delete slide.dataset.bg;
+  }
+}
+if (document.readyState === 'complete') slides.forEach(loadSlide);
+else window.addEventListener('load', () => slides.forEach(loadSlide));
+
 const dots = slides.map((_, i) => {
   const b = document.createElement('button');
   b.type = 'button';
@@ -75,6 +85,7 @@ function showSlide(i) {
   slides[current].classList.remove('is-active');
   dots[current].removeAttribute('aria-current');
   current = (i + slides.length) % slides.length;
+  loadSlide(slides[current]);
   slides[current].classList.add('is-active');
   dots[current].setAttribute('aria-current', 'true');
 }

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap');
-
 :root {
   --navy: #142b35;
   --deep: #0c2028;
@@ -7,7 +5,8 @@
   --gold: #c79d5b;
   --cream: #f7f5ef;
   --ink: #26363b;
-  --muted: #68777a;
+  --muted: #5f6d70;
+  --gold-text: #8a6a2e; /* gold that keeps 4.5:1 contrast on white and cream */
   --header-h: 84px;
 }
 
@@ -17,7 +16,11 @@ body { margin: 0; color: var(--ink); font-family: 'DM Sans', 'Noto Sans Malayala
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
 main section { scroll-margin-top: var(--header-h); }
+main { scroll-margin-top: var(--header-h); }
+main:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; background: #fff; color: var(--navy); font-weight: 700; font-size: 14px; box-shadow: 0 4px 14px #10242a33; }
+.skip-link:focus { top: 12px; }
 
 /* Header */
 .site-header { height: var(--header-h); padding: 0 6%; display: flex; align-items: center; justify-content: space-between; background: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 3px 20px #10242a0b; }
@@ -25,7 +28,7 @@ main section { scroll-margin-top: var(--header-h); }
 .brand-logo { width: 58px; height: auto; flex-shrink: 0; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { letter-spacing: 3px; font-size: 20px; color: var(--blue); }
-.brand-text small { font-size: 9px; letter-spacing: 1.5px; color: #7c8989; font-weight: 600; }
+.brand-text small { font-size: 9px; letter-spacing: 1.5px; color: #667375; font-weight: 600; }
 nav { display: flex; align-items: center; gap: 27px; font-size: 13px; font-weight: 600; }
 nav a:hover, .text-link:hover { color: var(--gold); }
 .lang-switch { border: 1px solid #d8d2c6; background: #fff; border-radius: 30px; padding: 8px 15px; color: var(--navy); cursor: pointer; font: inherit; }
@@ -42,6 +45,7 @@ nav a:hover, .text-link:hover { color: var(--gold); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0b2029ed 0%, #0b2029b8 55%, #0b202940 100%); }
 .hero-content { position: relative; z-index: 1; margin-left: 10%; max-width: 680px; padding: 80px 20px 140px; }
 .eyebrow, .section-kicker { font-size: 11px; letter-spacing: 2.7px; font-weight: 700; color: var(--gold); }
+.section-kicker { color: var(--gold-text); }
 h1, h2, h3 { font-family: 'Playfair Display', 'Noto Sans Malayalam', serif; line-height: 1.2; }
 h1 { font-size: clamp(42px, 6vw, 72px); margin: 22px 0 12px; font-weight: 600; }
 h2 { font-size: clamp(32px, 4vw, 45px); margin: 13px 0 20px; color: var(--navy); }
@@ -60,7 +64,7 @@ h2 { font-size: clamp(32px, 4vw, 45px); margin: 13px 0 20px; color: var(--navy);
 /* Shared sections */
 .section { padding: 95px 9%; }
 .tinted { background: var(--cream); }
-.text-link { font-weight: 700; color: #98713c; font-size: 14px; }
+.text-link { font-weight: 700; color: #85612e; font-size: 14px; }
 .section-note { color: var(--muted); }
 
 /* Welcome – logo-blue band */
@@ -78,7 +82,7 @@ h2 { font-size: clamp(32px, 4vw, 45px); margin: 13px 0 20px; color: var(--navy);
 .services { text-align: center; }
 .belief { max-width: 760px; margin: 0 auto; padding: 0; font-family: 'Playfair Display', 'Noto Sans Malayalam', serif; color: var(--navy); font-size: 18px; }
 .belief p { margin: 0 0 8px; }
-.belief cite { font: 700 11px 'DM Sans', 'Noto Sans Malayalam', sans-serif; letter-spacing: 1.5px; color: var(--gold); font-style: normal; }
+.belief cite { font: 700 11px 'DM Sans', 'Noto Sans Malayalam', sans-serif; letter-spacing: 1.5px; color: var(--gold-text); font-style: normal; }
 .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 42px; }
 .info-card { background: #fff; border-bottom: 3px solid transparent; box-shadow: 0 12px 35px #20343a08; overflow: hidden; transition: transform .2s, border-color .2s; }
 .info-card:hover { border-color: var(--gold); transform: translateY(-3px); }
@@ -92,7 +96,7 @@ h2 { font-size: clamp(32px, 4vw, 45px); margin: 13px 0 20px; color: var(--navy);
 .history-image { position: sticky; top: calc(var(--header-h) + 30px); }
 .history-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .history-copy p { color: var(--muted); font-size: 15px; }
-.scripture { font-family: 'Playfair Display', 'Noto Sans Malayalam', serif; color: #a17c47 !important; font-size: 19px !important; }
+.scripture { font-family: 'Playfair Display', 'Noto Sans Malayalam', serif; color: var(--gold-text) !important; font-size: 19px !important; }
 
 /* Leadership */
 .leadership { text-align: center; }
@@ -101,7 +105,7 @@ h2 { font-size: clamp(32px, 4vw, 45px); margin: 13px 0 20px; color: var(--navy);
 .leader img { display: block; width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid #fff; box-shadow: 0 0 0 1px #e6dfd2, 0 8px 20px #10242a1a; }
 .leader h3 { font-size: 18px; margin: 18px 0 4px; }
 .leader p { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
-.leader-phone { font-size: 13px; color: #98713c; font-weight: 600; white-space: nowrap; }
+.leader-phone { font-size: 13px; color: #85612e; font-weight: 600; white-space: nowrap; }
 .leader-phone:hover { color: var(--gold); }
 
 /* Gallery */
@@ -124,7 +128,7 @@ h2 { font-size: clamp(32px, 4vw, 45px); margin: 13px 0 20px; color: var(--navy);
 .contact-form textarea { resize: vertical; }
 .contact-form .button { justify-self: start; }
 .form-error { margin: 0; color: #b3261e; font-size: 13px; }
-.form-note { margin: 0; color: #879092; font-size: 11px; }
+.form-note { margin: 0; color: #6b7678; font-size: 11px; }
 
 /* Footer */
 footer { background: var(--deep); color: #dce4e2; text-align: center; padding: 50px 20px 40px; }
@@ -132,8 +136,9 @@ footer { background: var(--deep); color: #dce4e2; text-align: center; padding: 5
 footer .footer-brand { letter-spacing: 3px; font-weight: 700; color: #fff; margin-top: 12px; }
 footer .footer-brand small { display: block; font-size: 10px; color: #aebcba; letter-spacing: 2px; }
 footer .footer-brand span { color: var(--gold); }
+.footer-ml { margin: 6px 0 0; font-family: 'Noto Sans Malayalam', sans-serif; font-size: 13px; color: #c9b48c; letter-spacing: .5px; }
 .footer-inspiration { max-width: 640px; margin: 24px auto; }
-.footer-inspiration h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: 2.5px; color: var(--gold); }
+.footer-inspiration h2 { margin: 0 0 6px; font: 700 11px 'DM Sans', 'Noto Sans Malayalam', sans-serif; letter-spacing: 2.5px; color: var(--gold); }
 .footer-inspiration p { margin: 0; font-size: 13px; color: #aebcba; }
 footer small { font-size: 10px; color: #82918e; }
 
