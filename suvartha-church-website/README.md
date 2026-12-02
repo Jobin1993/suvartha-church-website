@@ -4,10 +4,20 @@ A responsive, bilingual (English/Malayalam) static website for The Full Gospel C
 https://aksakunjumon996.wixsite.com/suvarthaka
 
 ## Files
-- `index.html` – website content and sections
+- `index.html` – website content and sections, plus SEO metadata (title, description, canonical URL, Open Graph tags, Church structured data)
 - `styles.css` – responsive styling
-- `script.js` – mobile menu, language switcher (remembered between visits), contact form, dynamic copyright year
+- `script.js` – mobile menu, language switcher (remembered between visits), hero slideshow, contact form, dynamic copyright year
+- `robots.txt` – allows all crawlers and points to the sitemap
+- `sitemap.xml` – lists https://suvarthakadampanad.in/ for search engines
 - `assets/` – church logo (`logo.svg`, `logo.png`) and all photos, stored locally
+
+`robots.txt` and `sitemap.xml` must be served from the site root (https://suvarthakadampanad.in/robots.txt), next to `index.html`.
+
+## SEO notes
+- The page title, meta description and canonical URL are set in `index.html`. The English title and description are repeated in `script.js` (the `meta` object) so the language switcher can restore them – keep both in sync if you change them.
+- The church name is spelled സുവാർത്ത in Malayalam. The Malayalam text only appears after the language button is pressed, so the Malayalam name is also in the footer line and in the structured data (`alternateName`) so search engines can read it.
+- The link-preview image (`og:image`) is `assets/welcome.jpg`, the group photo.
+- After deploying, submit `https://suvarthakadampanad.in/sitemap.xml` in Google Search Console and request indexing of the home page.
 
 ## Run locally
 Open `index.html` in a browser, or serve the folder (for example `python -m http.server 5500`, or VS Code Live Server) and visit http://localhost:5500.
