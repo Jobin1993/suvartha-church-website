@@ -61,7 +61,7 @@
   <nav id="nav">
     <a href="#home" data-en="Home" data-ml="ഹോം">Home</a><a href="#about" data-en="About" data-ml="ഞങ്ങളെക്കുറിച്ച്">About</a>
     <a href="#services" data-en="Ministries" data-ml="ശുശ്രൂഷകൾ">Ministries</a><a href="#leadership" data-en="Leadership" data-ml="നേതൃത്വം">Leadership</a>
-    <a href="#gallery" data-en="Gallery" data-ml="ഗാലറി">Gallery</a><a href="#contact" data-en="Contact" data-ml="ബന്ധപ്പെടുക">Contact</a>
+    <a href="#gallery" data-en="Gallery" data-ml="ഗാലറി">Gallery</a><a href="#news" data-en="News" data-ml="വാർത്തകൾ">News</a><a href="#contact" data-en="Contact" data-ml="ബന്ധപ്പെടുക">Contact</a>
     <button class="lang-switch" id="langSwitch" lang="ml">മലയാളം</button>
   </nav>
 </header>
@@ -148,6 +148,17 @@
  </dialog>
 </section>
 
+<section class="news section" id="news">
+ <div class="section-kicker" data-en="NEWS &amp; EVENTS" data-ml="വാർത്തകളും പരിപാടികളും">NEWS &amp; EVENTS</div><h2 data-en="What's happening" data-ml="സഭാ വിശേഷങ്ങൾ">What's happening</h2>
+ <h3 class="news-heading" data-en="Upcoming events" data-ml="വരാനിരിക്കുന്ന പരിപാടികൾ">Upcoming events</h3>
+ <div class="news-list" id="newsUpcoming"></div>
+ <p class="news-empty" id="newsEmpty" hidden data-en="No upcoming events right now. Please check back soon." data-ml="ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നുമില്ല. ദയവായി പിന്നീട് വീണ്ടും നോക്കുക.">No upcoming events right now. Please check back soon.</p>
+ <div id="newsPastBlock" hidden>
+  <h3 class="news-heading" data-en="Recent news" data-ml="സമീപകാല വാർത്തകൾ">Recent news</h3>
+  <div class="news-list" id="newsPast"></div>
+ </div>
+</section>
+
 <section class="contact section tinted" id="contact">
  <div class="contact-copy"><div class="section-kicker" data-en="CONTACT US" data-ml="ഞങ്ങളെ ബന്ധപ്പെടുക">CONTACT US</div><h2 data-en="Come visit us." data-ml="ഞങ്ങളെ സന്ദർശിക്കൂ.">Come visit us.</h2>
  <p data-en="Suvartha Nagar, Manampuzha P.O., Kadampanad,<br>Pathanamthitta, Kerala, India" data-ml="സുവാർത്ത നഗർ, മണമ്പുഴ പി.ഒ., കടമ്പനാട്,<br>പത്തനംതിട്ട, കേരളം, ഇന്ത്യ">Suvartha Nagar, Manampuzha P.O., Kadampanad,<br>Pathanamthitta, Kerala, India</p>
@@ -185,5 +196,6 @@
  </div>
  <small>© <span id="year"></span> <span data-en="The Full Gospel Church of Suvartha. All rights reserved." data-ml="സുവാർത്തയുടെ പൂർണ്ണ സുവിശേഷ സഭ. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.">The Full Gospel Church of Suvartha. All rights reserved.</span></small>
 </footer>
+<script src="news.js"></script>
 <script src="script.js"></script>
 </body></html>

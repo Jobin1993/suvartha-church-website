@@ -45,6 +45,89 @@ function applyLang(lang) {
   try { localStorage.setItem('lang', lang); } catch { /* storage unavailable (e.g. private mode) */ }
 }
 
+// News & Events: cards are built from news.js before the language is applied,
+// so they switch language together with the rest of the page.
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function bilingual(tag, obj, className) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.dataset.en = escapeHtml(obj.en);
+  el.dataset.ml = escapeHtml(obj.ml || obj.en);
+  el.innerHTML = el.dataset.en;
+  return el;
+}
+
+function renderNews() {
+  const items = Array.isArray(window.NEWS_ITEMS) ? window.NEWS_ITEMS : [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const parsed = items
+    .map(item => ({ ...item, when: new Date(`${item.date}T00:00:00`) }))
+    .filter(item => !Number.isNaN(item.when.getTime()));
+  const upcoming = parsed.filter(i => i.when >= today).sort((a, b) => a.when - b.when);
+  const past = parsed.filter(i => i.when < today).sort((a, b) => b.when - a.when).slice(0, 6);
+
+  const card = (item, isPast) => {
+    const isToday = item.when.getTime() === today.getTime();
+    const article = document.createElement('article');
+    article.className = 'news-card' + (isPast ? ' is-past' : '');
+
+    const date = document.createElement('time');
+    date.className = 'news-date';
+    date.dateTime = item.date;
+    const day = document.createElement('b');
+    day.textContent = item.when.getDate();
+    date.append(day, bilingual('span', {
+      en: item.when.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }),
+      ml: item.when.toLocaleDateString('ml-IN', { month: 'short', year: 'numeric' })
+    }));
+
+    const body = document.createElement('div');
+    body.className = 'news-body';
+    if (item.image) {
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.title.en;
+      img.loading = 'lazy';
+      body.append(img);
+    }
+    body.append(bilingual('h4', item.title));
+
+    const metaParts = [item.time, item.place].filter(Boolean);
+    if (metaParts.length || isToday) {
+      const meta = document.createElement('p');
+      meta.className = 'news-meta';
+      if (isToday) meta.append(bilingual('span', { en: 'Today', ml: 'ഇന്ന്' }, 'news-badge'));
+      metaParts.forEach((part, i) => {
+        if (i) meta.append(' · ');
+        meta.append(bilingual('span', part));
+      });
+      body.append(meta);
+    }
+    if (item.text) body.append(bilingual('p', item.text));
+    if (item.link && item.link.url) {
+      const a = bilingual('a', item.link, 'text-link');
+      a.href = item.link.url;
+      if (/^https?:/.test(item.link.url)) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      body.append(a);
+    }
+    article.append(date, body);
+    return article;
+  };
+
+  document.getElementById('newsUpcoming').append(...upcoming.map(i => card(i, false)));
+  document.getElementById('newsEmpty').hidden = upcoming.length > 0;
+  document.getElementById('newsPast').append(...past.map(i => card(i, true)));
+  document.getElementById('newsPastBlock').hidden = past.length === 0;
+}
+renderNews();
+
 let lang = readSavedLang() === 'ml' ? 'ml' : 'en';
 if (lang === 'ml') applyLang(lang);
 

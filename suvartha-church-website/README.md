@@ -7,6 +7,7 @@ https://aksakunjumon996.wixsite.com/suvarthaka
 - `index.html` – website content and sections, plus SEO metadata (title, description, canonical URL, Open Graph tags, Church structured data)
 - `styles.css` – responsive styling
 - `script.js` – mobile menu, language switcher (remembered between visits), hero slideshow, contact form, dynamic copyright year
+- `news.js` ? the News & Events list (see below)
 - `robots.txt` – allows all crawlers and points to the sitemap
 - `sitemap.xml` – lists https://suvarthakadampanad.in/ for search engines
 - `assets/` – church logo (`logo.svg`, `logo.png`) and all photos, stored locally
@@ -37,3 +38,10 @@ Open `index.html` in a browser, or serve the folder (for example `python -m http
 - The embedded map is a Google Maps search for the address; check that the pin is in the right place.
 - The Wix footer's Facebook/Twitter/YouTube icons pointed to Wix's own pages, so they were not copied. Add the church's real social links if it has any.
 - Malayalam wording is a draft translation and should be reviewed by a fluent church representative.
+
+## Adding news and events
+Edit `news.js`. Copy one `{ ... }` block, paste it inside the list (separated by a comma) and change the details:
+- `date` ? `'YYYY-MM-DD'`. Items dated today or later appear under **Upcoming events** (with a "Today" badge on the day); older items move to **Recent news** automatically (the 6 most recent are shown).
+- `title`, `text`, `time`, `place` ? each has an English (`en`) and Malayalam (`ml`) version.
+- `link` and `image` are optional. Put photos in `assets/` and use e.g. `image: 'assets/convention.jpg'`.
+If the list has no upcoming items, the section shows "No upcoming events right now".
